@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Management Web App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Add New Book</h2>
+    <p>Fill the form to add a book. It will be stored in Firestore and shown instantly.</p>
+
+    <form id="book-form">
+      <label for="title">Title</label>
+      <input id="title" type="text" placeholder="Book title" required />
+
+      <label for="author">Author</label>
+      <input id="author" type="text" placeholder="Author name" required />
+
+      <label for="price">Price (₹)</label>
+      <input id="price" type="number" step="0.01" min="0" placeholder="e.g. 399" required />
+
+      <label for="imageUrl">Image URL</label>
+      <input id="imageUrl" type="url" placeholder="https://example.com/cover.jpg" required />
+
+      <p class="hint">Tip: use any sample image URL from the web or your storage.</p>
+
+      <button type="submit" class="btn-primary">Add Book</button>
+    </form>
+  </aside>
+
+  <main class="main">
+    <div class="main-header">
+      <h1>Books</h1>
+      <span class="badge" id="book-count">0 books</span>
+    </div>
+    <p class="hint">
+      Realtime: Any add / update / delete is synced live from Firestore.
+    </p>
+
+    <section id="books-container" class="grid">
+    </section>
+
+    <p id="empty-state" class="empty" style="display: none;">
+      No books yet. Add a book from the sidebar 👉
+    </p>
+  </main>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop">
+  <div class="modal">
+    <img id="modal-image" src="" alt="Book cover" />
+    <h3 id="modal-title"></h3>
+    <p id="modal-author"></p>
+    <p id="modal-price"></p>
+    <p id="modal-id" style="font-size: 0.75rem; color:gray;"></p>
+    <button class="modal-close" id="modal-close">Close</button>
+  </div>
+</div>
+
+<script type="module" src="App.js"></script>
+</body>
+</html>
